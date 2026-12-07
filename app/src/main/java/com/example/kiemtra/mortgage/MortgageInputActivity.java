@@ -12,10 +12,6 @@ import com.example.kiemtra.R;
 
 import java.math.BigDecimal;
 
-/**
- * Controller của màn hình nhập: đọc và chuyển kiểu dữ liệu, nhờ Model kiểm tra, rồi lưu.
- * Chỉ nút "Lưu/Tính" mới ghi dữ liệu, nên nhấn Back là hủy thay đổi.
- */
 public class MortgageInputActivity extends AppCompatActivity {
     private MortgageStorage storage;
     private EditText amountET;
