@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mortgage_ui_intro">Khoản vay, nhìn rõ từng tháng.</string>
+    <string name="mortgage_ui_monthly_note">Khoản thanh toán cố định mỗi tháng</string>
+    <string name="mortgage_ui_loan_heading">Khoản vay của bạn</string>
+    <string name="mortgage_ui_totals_heading">Tổng quan thanh toán</string>
+    <string name="mortgage_ui_currency">Đơn vị tiền tệ: USD ($)</string>
+    <string name="mortgage_ui_input_intro">Điền thông tin để xem khoản trả mỗi tháng.</string>
+    <string name="mortgage_ui_amount_helper">Ví dụ: 100000 hoặc 100000.50, không dùng dấu phân cách hàng nghìn.</string>
+    <string name="mortgage_ui_rate_helper">Ví dụ: nhập 6 nghĩa là 6%/năm.</string>
+    <string name="mortgage_ui_years_helper">Chọn kỳ hạn có sẵn hoặc nhập số năm khác.</string>
+    <string name="mortgage_ui_years_10">10 năm</string>
+    <string name="mortgage_ui_years_15">15 năm</string>
+    <string name="mortgage_ui_years_30">30 năm</string>
+    <string name="mortgage_ui_dollar">$</string>
+    <string name="mortgage_ui_percent">%</string>
+    <string name="mortgage_ui_save_note">Thông tin chỉ được lưu khi bạn chọn Lưu/Tính.</string>
+    <string name="mortgage_ui_back_home">Về màn hình chính</string>
+    <string name="mortgage_ui_back_results">Về kết quả khoản vay</string>
+</resources>

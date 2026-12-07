@@ -1,14 +1,22 @@
-package com.example.kiemtra.mortgage;
+package com.example.kiemtra.controller;
 
+import android.content.res.Configuration;
 import android.os.Bundle;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.RadioGroup;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
 
 import com.example.kiemtra.R;
+import com.example.kiemtra.model.Mortgage;
+import com.example.kiemtra.storage.MortgageStorage;
 
 import java.math.BigDecimal;
 
@@ -22,8 +30,9 @@ public class MortgageInputActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_mortgage_input);
-        setTitle(R.string.mortgage_input_title);
+        configureChrome();
 
         storage = new MortgageStorage(this);
         amountET = findViewById(R.id.data_amount);
@@ -68,6 +77,8 @@ public class MortgageInputActivity extends AppCompatActivity {
     /** Ô nhập số năm chỉ hiện khi chọn "Khác". */
     private void updateCustomYearsVisibility() {
         boolean isCustom = yearsGroup.getCheckedRadioButtonId() == R.id.other;
+        findViewById(R.id.mortgage_custom_years_layout)
+                .setVisibility(isCustom ? View.VISIBLE : View.GONE);
         customYearsET.setVisibility(isCustom ? View.VISIBLE : View.GONE);
     }
 
@@ -127,5 +138,37 @@ public class MortgageInputActivity extends AppCompatActivity {
     /** Tránh dạng 1.2E7, vì ô nhập số không nhận chữ E. */
     private String toPlainText(double value) {
         return BigDecimal.valueOf(value).stripTrailingZeros().toPlainString();
+    }
+
+    /** Giao diện điều hướng và khoảng trống bàn phím, tách khỏi luồng Lưu/Tính. */
+    private void configureChrome() {
+        setSupportActionBar(findViewById(R.id.mortgage_input_toolbar));
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setTitle(R.string.mortgage_input_title);
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+            getSupportActionBar().setHomeAsUpIndicator(R.drawable.ic_arrow_back);
+            getSupportActionBar().setHomeActionContentDescription(R.string.mortgage_ui_back_results);
+        }
+        boolean lightMode = (getResources().getConfiguration().uiMode
+                & Configuration.UI_MODE_NIGHT_MASK) != Configuration.UI_MODE_NIGHT_YES;
+        WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())
+                .setAppearanceLightStatusBars(lightMode);
+        WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())
+                .setAppearanceLightNavigationBars(lightMode);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (view, insets) -> {
+            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars()
+                    | WindowInsetsCompat.Type.displayCutout() | WindowInsetsCompat.Type.ime());
+            view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+            return insets;
+        });
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        if (item.getItemId() == android.R.id.home) {
+            finish();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
     }
 }

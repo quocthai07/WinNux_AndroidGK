@@ -1,113 +1,180 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- View: các ô nhập và lựa chọn kỳ hạn; Controller quyết định hợp lệ và lưu. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fitsSystemWindows="true"
-    tools:context=".mortgage.MortgageInputActivity">
+    android:orientation="vertical"
+    tools:context=".controller.MortgageInputActivity">
 
-    <LinearLayout
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/mortgage_input_toolbar"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="24dp">
+        android:layout_height="?attr/actionBarSize"
+        app:navigationIconTint="@color/toolbox_text"
+        app:title="@string/mortgage_input_title"
+        app:titleTextAppearance="@style/MortgageUi.ToolbarTitle" />
 
-        <TextView
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/mortgage_input_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:clipToPadding="false">
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:labelFor="@+id/data_amount"
-            android:text="@string/mortgage_input_amount"
-            android:textSize="18sp" />
-
-        <EditText
-            android:id="@+id/data_amount"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:importantForAutofill="no"
-            android:inputType="numberDecimal|numberSigned"
-            android:textSize="20sp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:labelFor="@+id/data_rate"
-            android:text="@string/mortgage_input_rate"
-            android:textSize="18sp" />
-
-        <EditText
-            android:id="@+id/data_rate"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:importantForAutofill="no"
-            android:inputType="numberDecimal|numberSigned"
-            android:textSize="20sp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="@string/mortgage_input_years"
-            android:textSize="18sp" />
-
-        <RadioGroup
-            android:id="@+id/rg_years"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:orientation="horizontal">
-
-            <RadioButton
-                android:id="@+id/ten"
+            android:paddingStart="@dimen/toolbox_gutter"
+            android:paddingEnd="@dimen/toolbox_gutter">
+            <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/mortgage_years_10"
-                android:textSize="18sp" />
+                android:orientation="vertical"
+                android:paddingTop="8dp"
+                android:paddingBottom="24dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintWidth_max="640dp">
 
-            <RadioButton
-                android:id="@+id/fifteen"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/mortgage_years_15"
-                android:textSize="18sp" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="24dp"
+                    android:text="@string/mortgage_ui_input_intro"
+                    android:textAppearance="@style/TextAppearance.Toolbox.Body" />
 
-            <RadioButton
-                android:id="@+id/thirty"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/mortgage_years_30"
-                android:textSize="18sp" />
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/mortgage_amount_layout"
+                    style="@style/Widget.Toolbox.TextInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/mortgage_label_amount"
+                    app:helperText="@string/mortgage_ui_amount_helper"
+                    app:suffixText="@string/mortgage_ui_dollar">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/data_amount"
+                        style="@style/MortgageUi.Input"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:imeOptions="actionNext"
+                        android:inputType="numberDecimal|numberSigned"
+                        android:nextFocusForward="@id/data_rate" />
+                </com.google.android.material.textfield.TextInputLayout>
 
-            <RadioButton
-                android:id="@+id/other"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/mortgage_years_other"
-                android:textSize="18sp" />
-        </RadioGroup>
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/mortgage_rate_layout"
+                    style="@style/Widget.Toolbox.TextInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:hint="@string/mortgage_label_rate"
+                    app:helperText="@string/mortgage_ui_rate_helper"
+                    app:suffixText="@string/mortgage_ui_percent">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/data_rate"
+                        style="@style/MortgageUi.Input"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:imeOptions="actionDone"
+                        android:inputType="numberDecimal|numberSigned" />
+                </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Chỉ hiện khi chọn "Khác" -->
-        <EditText
-            android:id="@+id/data_custom_years"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="@string/mortgage_custom_years_hint"
-            android:importantForAutofill="no"
-            android:inputType="numberDecimal|numberSigned"
-            android:textSize="20sp" />
+                <TextView
+                    style="@style/MortgageUi.SectionTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="28dp"
+                    android:layout_marginBottom="8dp"
+                    android:accessibilityHeading="true"
+                    android:text="@string/mortgage_input_years"
+                    tools:targetApi="p" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:text="@string/mortgage_ui_years_helper"
+                    android:textColor="@color/toolbox_muted"
+                    android:textSize="14sp" />
 
-        <Button
-            android:id="@+id/button_save"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
-            android:text="@string/mortgage_save"
-            android:textSize="18sp" />
-    </LinearLayout>
-</ScrollView>
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardBackgroundColor="@color/toolbox_surface"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="@color/toolbox_border"
+                    app:strokeWidth="1dp">
+                    <RadioGroup
+                        android:id="@+id/rg_years"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+                        <com.google.android.material.radiobutton.MaterialRadioButton
+                            android:id="@+id/ten"
+                            style="@style/MortgageUi.YearOption"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/mortgage_ui_years_10" />
+                        <com.google.android.material.radiobutton.MaterialRadioButton
+                            android:id="@+id/fifteen"
+                            style="@style/MortgageUi.YearOption"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="@string/mortgage_ui_years_15" />
+                        <com.google.android.material.radiobutton.MaterialRadioButton
+                            android:id="@+id/thirty"
+                            style="@style/MortgageUi.YearOption"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="@string/mortgage_ui_years_30" />
+                        <com.google.android.material.radiobutton.MaterialRadioButton
+                            android:id="@+id/other"
+                            style="@style/MortgageUi.YearOption"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="@string/mortgage_years_other" />
+                    </RadioGroup>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/mortgage_custom_years_layout"
+                    style="@style/Widget.Toolbox.TextInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:hint="@string/mortgage_custom_years_hint">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/data_custom_years"
+                        style="@style/MortgageUi.Input"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:imeOptions="actionDone"
+                        android:inputType="numberDecimal|numberSigned" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/button_save"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:text="@string/mortgage_save" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center"
+                    android:text="@string/mortgage_ui_save_note"
+                    android:textColor="@color/toolbox_muted"
+                    android:textSize="14sp" />
+            </LinearLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

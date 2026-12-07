@@ -1,118 +1,241 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- View: trình bày dữ liệu khoản vay do Controller cung cấp. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".mortgage.MortgageActivity">
+    android:orientation="vertical"
+    tools:context=".controller.MortgageActivity">
 
-    <TableLayout
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/mortgage_toolbar"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:padding="24dp"
-        android:shrinkColumns="0,1"
-        android:stretchColumns="1">
+        android:layout_height="?attr/actionBarSize"
+        app:navigationIconTint="@color/toolbox_text"
+        app:title="@string/mortgage_title"
+        app:titleTextAppearance="@style/MortgageUi.ToolbarTitle" />
 
-        <!-- Dữ liệu khoản vay -->
-        <TableRow>
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/mortgage_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:clipToPadding="false">
 
-            <TextView
-                android:padding="10dp"
-                android:text="@string/mortgage_label_amount"
-                android:textSize="18sp" />
-
-            <TextView
-                android:id="@+id/amount"
-                android:gravity="end"
-                android:padding="10dp"
-                android:textSize="18sp" />
-        </TableRow>
-
-        <TableRow>
-
-            <TextView
-                android:padding="10dp"
-                android:text="@string/mortgage_label_rate"
-                android:textSize="18sp" />
-
-            <TextView
-                android:id="@+id/rate"
-                android:gravity="end"
-                android:padding="10dp"
-                android:textSize="18sp" />
-        </TableRow>
-
-        <TableRow>
-
-            <TextView
-                android:padding="10dp"
-                android:text="@string/mortgage_label_years"
-                android:textSize="18sp" />
-
-            <TextView
-                android:id="@+id/years"
-                android:gravity="end"
-                android:padding="10dp"
-                android:textSize="18sp" />
-        </TableRow>
-
-        <View
-            android:layout_height="3dp"
-            android:layout_marginTop="12dp"
-            android:layout_marginBottom="12dp"
-            android:background="#E74C3C" />
-
-        <!-- Kết quả tính -->
-        <TableRow>
-
-            <TextView
-                android:padding="10dp"
-                android:text="@string/mortgage_label_payment"
-                android:textSize="18sp" />
-
-            <TextView
-                android:id="@+id/payment"
-                android:gravity="end"
-                android:padding="10dp"
-                android:textSize="18sp"
-                android:textStyle="bold" />
-        </TableRow>
-
-        <TableRow>
-
-            <TextView
-                android:padding="10dp"
-                android:text="@string/mortgage_label_total"
-                android:textSize="18sp" />
-
-            <TextView
-                android:id="@+id/total"
-                android:gravity="end"
-                android:padding="10dp"
-                android:textSize="18sp"
-                android:textStyle="bold" />
-        </TableRow>
-
-        <TableRow>
-
-            <TextView
-                android:padding="10dp"
-                android:text="@string/mortgage_label_interest"
-                android:textSize="18sp" />
-
-            <TextView
-                android:id="@+id/interest"
-                android:gravity="end"
-                android:padding="10dp"
-                android:textSize="18sp"
-                android:textStyle="bold" />
-        </TableRow>
-
-        <Button
-            android:id="@+id/button_modify"
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
-            android:text="@string/mortgage_modify"
-            android:textSize="18sp" />
-    </TableLayout>
-</ScrollView>
+            android:paddingStart="@dimen/toolbox_gutter"
+            android:paddingEnd="@dimen/toolbox_gutter">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="8dp"
+                android:paddingBottom="24dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintWidth_max="640dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    android:text="@string/mortgage_ui_intro"
+                    android:textAppearance="@style/TextAppearance.Toolbox.Body" />
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardBackgroundColor="@color/toolbox_hero"
+                    app:cardCornerRadius="24dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="@dimen/toolbox_card_padding">
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/mortgage_label_payment"
+                            android:textColor="@color/toolbox_hero_muted"
+                            android:textSize="15sp" />
+                        <TextView
+                            android:id="@+id/payment"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:breakStrategy="simple"
+                            android:fontFamily="sans-serif-medium"
+                            android:fontFeatureSettings="tnum"
+                            android:textColor="@color/toolbox_on_hero"
+                            android:textSize="36sp"
+                            tools:text="$449.04" />
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="@string/mortgage_ui_monthly_note"
+                            android:textColor="@color/toolbox_hero_muted"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    app:cardBackgroundColor="@color/toolbox_surface"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="@color/toolbox_border"
+                    app:strokeWidth="1dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="@dimen/toolbox_card_padding">
+                        <TextView
+                            style="@style/MortgageUi.SectionTitle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:accessibilityHeading="true"
+                            android:text="@string/mortgage_ui_loan_heading"
+                            tools:targetApi="p" />
+                        <TextView
+                            style="@style/MortgageUi.Label"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="20dp"
+                            android:labelFor="@id/amount"
+                            android:text="@string/mortgage_label_amount" />
+                        <TextView
+                            android:id="@+id/amount"
+                            style="@style/MortgageUi.Value"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            tools:text="$100,000.00" />
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginTop="20dp"
+                            android:layout_marginBottom="20dp"
+                            android:background="@color/toolbox_border"
+                            android:importantForAccessibility="no" />
+                        <TextView
+                            style="@style/MortgageUi.Label"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:labelFor="@id/rate"
+                            android:text="@string/mortgage_label_rate" />
+                        <TextView
+                            android:id="@+id/rate"
+                            style="@style/MortgageUi.Value"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            tools:text="3.5%" />
+                        <TextView
+                            style="@style/MortgageUi.Label"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="20dp"
+                            android:labelFor="@id/years"
+                            android:text="@string/mortgage_label_years" />
+                        <TextView
+                            android:id="@+id/years"
+                            style="@style/MortgageUi.Value"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            tools:text="30 năm" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    app:cardBackgroundColor="@color/toolbox_surface"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="@color/toolbox_border"
+                    app:strokeWidth="1dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="@dimen/toolbox_card_padding">
+                        <TextView
+                            style="@style/MortgageUi.SectionTitle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:accessibilityHeading="true"
+                            android:text="@string/mortgage_ui_totals_heading"
+                            tools:targetApi="p" />
+                        <TextView
+                            style="@style/MortgageUi.Label"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="20dp"
+                            android:labelFor="@id/total"
+                            android:text="@string/mortgage_label_total" />
+                        <TextView
+                            android:id="@+id/total"
+                            style="@style/MortgageUi.Value"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            tools:text="$161,656.09" />
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginTop="20dp"
+                            android:layout_marginBottom="20dp"
+                            android:background="@color/toolbox_border"
+                            android:importantForAccessibility="no" />
+                        <TextView
+                            style="@style/MortgageUi.Label"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:labelFor="@id/interest"
+                            android:text="@string/mortgage_label_interest" />
+                        <TextView
+                            android:id="@+id/interest"
+                            style="@style/MortgageUi.Value"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            tools:text="$61,656.09" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/button_modify"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:text="@string/mortgage_modify" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center"
+                    android:text="@string/mortgage_ui_currency"
+                    android:textColor="@color/toolbox_muted"
+                    android:textSize="14sp" />
+            </LinearLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

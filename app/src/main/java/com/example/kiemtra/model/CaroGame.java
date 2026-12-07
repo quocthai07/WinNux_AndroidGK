@@ -1,4 +1,4 @@
-package com.example.kiemtra.caro;
+package com.example.kiemtra.model;
 
 /** Luật chơi Caro: bàn SIDE x SIDE, thắng khi có ít nhất WIN quân liên tiếp. */
 public class CaroGame {

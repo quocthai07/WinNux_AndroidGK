@@ -11,9 +11,10 @@ import androidx.test.core.app.ActivityScenario;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
 
-import com.example.kiemtra.caro.CaroActivity;
-import com.example.kiemtra.mortgage.MortgageActivity;
-import com.example.kiemtra.tip.TipActivity;
+import com.example.kiemtra.controller.MainActivity;
+import com.example.kiemtra.controller.CaroActivity;
+import com.example.kiemtra.controller.MortgageActivity;
+import com.example.kiemtra.controller.TipActivity;
 import com.google.android.material.textfield.TextInputLayout;
 
 import org.junit.Test;

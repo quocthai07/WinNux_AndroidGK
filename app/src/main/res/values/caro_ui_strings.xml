@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="caro_ui_back">Về màn hình chính</string>
+    <string name="caro_ui_intro">Nối 5 quân. Chơi cùng nhau.</string>
+    <string name="caro_ui_current_game">VÁN ĐẤU HIỆN TẠI</string>
+    <string name="caro_ui_rule">X đi trước · Từ 5 quân liên tiếp là thắng.</string>
+    <string name="caro_ui_board">Bàn cờ %1$d × %2$d</string>
+    <string name="caro_ui_pan_hint">Vuốt ngang để xem toàn bộ bàn cờ.</string>
+    <string name="caro_ui_player_x">Người chơi X</string>
+    <string name="caro_ui_player_o">Người chơi O</string>
+    <string name="caro_ui_symbol_x" translatable="false">X</string>
+    <string name="caro_ui_symbol_o" translatable="false">O</string>
+    <string name="caro_ui_empty_cell">Hàng %1$d, cột %2$d, ô trống</string>
+    <string name="caro_ui_marked_cell">Hàng %1$d, cột %2$d, quân %3$s</string>
+    <string name="caro_ui_new_game_hint">Bắt đầu lại với bàn cờ trống và X đi trước.</string>
+</resources>

@@ -1,4 +1,4 @@
-package com.example.kiemtra.tip;
+package com.example.kiemtra.controller;
 
 import android.content.res.Configuration;
 import android.os.Bundle;
@@ -20,6 +20,7 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.kiemtra.R;
+import com.example.kiemtra.model.TipCalculator;
 import com.google.android.material.textfield.TextInputLayout;
 
 import java.text.NumberFormat;

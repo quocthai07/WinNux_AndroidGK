@@ -1,4 +1,4 @@
-package com.example.kiemtra.tip;
+package com.example.kiemtra.model;
 
 /**
  * Model phát triển từ Code/TipCalculator: giữ API tính tip và tổng tiền của bài gốc.

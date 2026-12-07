@@ -1,4 +1,4 @@
-package com.example.kiemtra.mortgage;
+package com.example.kiemtra.model;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;

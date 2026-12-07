@@ -1,4 +1,6 @@
-package com.example.kiemtra;
+package com.example.kiemtra.controller;
+
+import com.example.kiemtra.R;
 
 import android.content.Intent;
 import android.content.res.Configuration;
@@ -13,9 +15,6 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import com.example.kiemtra.caro.CaroActivity;
-import com.example.kiemtra.mortgage.MortgageActivity;
-import com.example.kiemtra.tip.TipActivity;
 
 /** Controller của màn hình chính: điều phối menu mở ba phân hệ. */
 public class MainActivity extends AppCompatActivity {

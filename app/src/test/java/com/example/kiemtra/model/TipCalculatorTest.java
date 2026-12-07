@@ -1,4 +1,4 @@
-package com.example.kiemtra.tip;
+package com.example.kiemtra.model;
 
 import org.junit.Test;
 

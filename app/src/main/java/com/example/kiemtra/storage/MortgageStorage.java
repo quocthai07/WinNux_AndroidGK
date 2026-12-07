@@ -1,7 +1,9 @@
-package com.example.kiemtra.mortgage;
+package com.example.kiemtra.storage;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+
+import com.example.kiemtra.model.Mortgage;
 
 /** Lớp hỗ trợ: đọc/ghi khoản vay hợp lệ gần nhất bằng SharedPreferences. */
 public class MortgageStorage {

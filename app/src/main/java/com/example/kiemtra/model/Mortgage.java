@@ -1,4 +1,4 @@
-package com.example.kiemtra.mortgage;
+package com.example.kiemtra.model;
 
 /**
  * Model: dữ liệu và công thức của khoản vay trả góp đều hằng tháng.

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="caro_status" type="id" />
+    <item name="caro_new_game" type="id" />
+    <item name="caro_board_scroll" type="id" />
+</resources>
