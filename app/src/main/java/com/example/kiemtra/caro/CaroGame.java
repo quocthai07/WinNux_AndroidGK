@@ -1,100 +1,87 @@
 package com.example.kiemtra.caro;
 
+/** Luật chơi Caro: bàn SIDE x SIDE, thắng khi có ít nhất WIN quân liên tiếp. */
 public class CaroGame {
-    public static final int SIDE = 3;
+    public static final int SIDE = 10;
+    public static final int WIN = 5;
+    public static final int X = 1;
+    public static final int O = 2;
+
+    // 4 hướng: ngang, dọc, chéo chính, chéo phụ
+    private static final int[][] DIRECTIONS = {{0, 1}, {1, 0}, {1, 1}, {1, -1}};
+
+    private final int[][] game = new int[SIDE][SIDE];
     private int turn;
-    private final int[][] game;
+    private int moves;
+    private int winner;
 
     public CaroGame() {
-        game = new int[SIDE][SIDE];
+        resetGame();
     }
-    public void resetGame(){
-        for(int row = 0; row < SIDE; row++){
-            for(int col = 0; col < SIDE; col++){
+
+    public void resetGame() {
+        for (int row = 0; row < SIDE; row++) {
+            for (int col = 0; col < SIDE; col++) {
                 game[row][col] = 0;
             }
         }
-        turn = 1;
+        turn = X;
+        moves = 0;
+        winner = 0;
     }
-    public int play(int row, int col){
-        int currentTurn = turn;
-        if(row >= 0 && col >= 0 && row < SIDE && col < SIDE && game[row][col] == 0){
-            game[row][col] = turn;
-            if(turn == 1){
-                turn = 2;
-            }else{
-                turn = 1;
-            }
-            return currentTurn;
-        }else{
+
+    /** Đánh vào ô (row, col). Trả về người vừa đánh, hoặc 0 nếu nước đi không hợp lệ (lượt giữ nguyên). */
+    public int play(int row, int col) {
+        if (isGameOver() || row < 0 || col < 0 || row >= SIDE || col >= SIDE || game[row][col] != 0) {
             return 0;
         }
+        int player = turn;
+        game[row][col] = player;
+        moves++;
+        // Kiểm tra thắng trước, hòa sau (isDraw dựa vào winner == 0)
+        if (isWinningMove(row, col)) {
+            winner = player;
+        }
+        turn = (player == X) ? O : X;
+        return player;
     }
 
-    public boolean cannotPlay(){
-        boolean result = true;
-        for(int row = 0; row < SIDE; row++){
-            for(int col = 0; col < SIDE; col++){
-                if(game[row][col] == 0){
-                    return false;
-                }
+    private boolean isWinningMove(int row, int col) {
+        int player = game[row][col];
+        for (int[] d : DIRECTIONS) {
+            int count = 1 + count(row, col, d[0], d[1], player) + count(row, col, -d[0], -d[1], player);
+            if (count >= WIN) {
+                return true;
             }
         }
-        return result;
+        return false;
     }
 
-    protected int checkRow() {
-        for (int row = 0; row < SIDE; row++) {
-            if (game[row][0] != 0 && game[row][0] == game[row][1] && game[row][1] == game[row][2]) {
-                return game[row][0];
-            }
+    private int count(int row, int col, int dRow, int dCol, int player) {
+        int n = 0;
+        int r = row + dRow;
+        int c = col + dCol;
+        while (r >= 0 && c >= 0 && r < SIDE && c < SIDE && game[r][c] == player) {
+            n++;
+            r += dRow;
+            c += dCol;
         }
-        return 0;
+        return n;
     }
 
-    protected int checkCol() {
-        for (int col = 0; col < SIDE; col++) {
-            if (game[0][col] != 0 && game[0][col] == game[1][col] && game[1][col] == game[2][col]) {
-                return game[0][col];
-            }
-        }
-        return 0;
+    public int getTurn() {
+        return turn;
     }
 
-    protected int checkDiagonal(){
-        if (game[0][0] != 0 && game[0][0] == game[1][1] && game[1][1] == game[2][2]) {
-            return game[0][0];
-        }
-        if (game[0][2] != 0 && game[0][2] == game[1][1] && game[1][1] == game[2][0]) {
-            return game[0][2];
-        }
-        return 0;
+    public int getWinner() {
+        return winner;
     }
 
-    public int whoWon(){
-        int rows = checkRow();
-        if(rows > 0){
-            return rows;
-        }
-        int cols = checkCol();
-        if(cols > 0){
-            return cols;
-        }
-        int diagonal = checkDiagonal();
-        return Math.max(diagonal, 0);
+    public boolean isDraw() {
+        return winner == 0 && moves == SIDE * SIDE;
     }
 
-    public boolean isGameOver(){
-        return cannotPlay() || whoWon() > 0;
-    }
-
-    public String result(){
-        if(whoWon() > 0){
-            return "Player " + whoWon() + " won";
-        }else if(cannotPlay()){
-            return "Tie Game";
-        }else{
-            return "PLAY!";
-        }
+    public boolean isGameOver() {
+        return winner != 0 || isDraw();
     }
 }

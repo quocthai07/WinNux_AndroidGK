@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chuỗi riêng của Caro, tách khỏi strings.xml để tránh xung đột khi nhiều người cùng sửa -->
+<resources>
+    <string name="caro_turn">Lượt: %1$s</string>
+    <string name="caro_win">%1$s thắng!</string>
+    <string name="caro_draw">Hòa!</string>
+    <string name="caro_new_game">Ván mới</string>
+    <string name="caro_game_over">Kết thúc ván</string>
+    <string name="caro_play_again">Chơi lại</string>
+    <string name="caro_close">Đóng</string>
+</resources>
