@@ -7,7 +7,6 @@ public class CaroGame {
     public static final int X = 1;
     public static final int O = 2;
 
-    // 4 hướng: ngang, dọc, chéo chính, chéo phụ
     private static final int[][] DIRECTIONS = {{0, 1}, {1, 0}, {1, 1}, {1, -1}};
 
     private final int[][] game = new int[SIDE][SIDE];
@@ -30,7 +29,6 @@ public class CaroGame {
         winner = 0;
     }
 
-    /** Đánh vào ô (row, col). Trả về người vừa đánh, hoặc 0 nếu nước đi không hợp lệ (lượt giữ nguyên). */
     public int play(int row, int col) {
         if (isGameOver() || row < 0 || col < 0 || row >= SIDE || col >= SIDE || game[row][col] != 0) {
             return 0;

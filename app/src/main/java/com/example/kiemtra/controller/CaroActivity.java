@@ -18,7 +18,6 @@ import com.example.kiemtra.R;
 import com.example.kiemtra.model.CaroGame;
 import com.example.kiemtra.view.CaroBoardView;
 
-/** Controller: chuyển thao tác tới Model và đưa trạng thái trả về lên View. */
 public class CaroActivity extends AppCompatActivity {
     private static final int COLOR_X = R.color.toolbox_primary;
     private static final int COLOR_O = R.color.toolbox_accent;

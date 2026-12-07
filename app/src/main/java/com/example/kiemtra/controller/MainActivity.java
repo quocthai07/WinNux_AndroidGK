@@ -16,7 +16,6 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 
-/** Controller của màn hình chính: điều phối menu mở ba phân hệ. */
 public class MainActivity extends AppCompatActivity {
 
     @Override
@@ -56,7 +55,7 @@ public class MainActivity extends AppCompatActivity {
         return super.onOptionsItemSelected(item);
     }
 
-    /** Mở Activity và giữ màn hình chính để Back quay lại tự nhiên. */
+
     private boolean openFeature(int id) {
         if (id == R.id.action_tip) {
             startActivity(new Intent(this, TipActivity.class));
