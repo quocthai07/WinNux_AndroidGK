@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingRight="24dp"
+    tools:context=".tip.TipActivity"
+    tools:ignore="ExtraText,RtlHardcoded,RtlSymmetry">
+
+    <!-- 1. Hàng Bill -->
+    <TextView
+        style="@style/CenteredTextStyle"
+        android:id="@+id/label_bill"
+        android:layout_marginLeft="30dp"
+        android:layout_marginTop="60dp"
+        android:minWidth="130dp"
+        android:text="@string/label_bill"
+        tools:ignore="HardcodedText,RtlHardcoded" />
+
+    <EditText
+        style="@style/InputStyle"
+        android:id="@+id/amount_bill"
+        android:layout_width="0dp"
+        android:layout_alignBaseline="@id/label_bill"
+        android:layout_alignParentRight="true"
+        android:layout_toRightOf="@+id/label_bill"
+        android:background="@color/lightGray"
+        android:hint="@string/amount_bill_hint"
+        android:inputType="numberDecimal"
+        tools:ignore="Autofill,HardcodedText,RtlHardcoded" />
+
+    <!-- 2. Hàng Tip (%) -->
+    <TextView
+        style="@style/CenteredTextStyle"
+        android:id="@+id/label_tip_percent"
+        android:layout_below="@id/label_bill"
+        android:layout_alignLeft="@id/label_bill"
+        android:layout_alignRight="@id/label_bill"
+        android:layout_marginTop="20dp"
+        android:text="@string/label_tip_percent"
+        tools:ignore="HardcodedText,RtlHardcoded" />
+
+    <EditText
+        style="@style/InputStyle"
+        android:id="@+id/amount_tip_percent"
+        android:layout_alignBaseline="@id/label_tip_percent"
+        android:layout_alignLeft="@id/amount_bill"
+        android:layout_alignParentRight="true"
+        android:background="@color/lightGray"
+        android:hint="@string/amount_tip_percent_hint"
+        android:inputType="number"
+        tools:ignore="Autofill,HardcodedText,RtlHardcoded" />
+
+    <!-- Đường kẻ phân cách -->
+    <View
+        android:id="@+id/red_line"
+        android:layout_width="match_parent"
+        android:layout_height="4dp"
+        android:layout_below="@id/label_tip_percent"
+        android:layout_alignLeft="@id/label_tip_percent"
+        android:layout_alignParentRight="true"
+        android:layout_marginTop="24dp"
+        android:layout_marginBottom="24dp"
+        android:background="@color/lightRed"
+        tools:ignore="RtlHardcoded" />
+
+    <!-- 3. Hàng Tip ($) -->
+    <TextView
+        style="@style/CenteredTextStyle"
+        android:id="@+id/label_tip"
+        android:layout_below="@id/red_line"
+        android:layout_alignLeft="@id/label_tip_percent"
+        android:layout_alignRight="@id/label_tip_percent"
+        android:text="@string/label_tip"
+        tools:ignore="HardcodedText,RtlHardcoded" />
+
+    <TextView
+        style="@style/OutputStyle"
+        android:id="@+id/amount_tip"
+        android:layout_alignBaseline="@id/label_tip"
+        android:layout_alignLeft="@id/amount_bill"
+        android:layout_alignParentRight="true"
+        android:background="@color/lightGreen"
+        android:minHeight="40dp"
+        tools:ignore="HardcodedText,RtlHardcoded" />
+
+    <!-- 4. Hàng Total -->
+    <TextView
+        style="@style/CenteredTextStyle"
+        android:id="@+id/label_total"
+        android:layout_below="@id/amount_tip"
+        android:layout_alignLeft="@id/label_tip"
+        android:layout_alignRight="@id/label_tip"
+        android:layout_marginTop="20dp"
+        android:text="@string/label_total"
+        tools:ignore="RtlHardcoded" />
+
+    <TextView
+        style="@style/OutputStyle"
+        android:id="@+id/mount_total"
+        android:layout_alignBaseline="@id/label_total"
+        android:layout_alignLeft="@id/amount_bill"
+        android:layout_alignParentRight="true"
+        android:background="@color/lightGreen"
+        android:minHeight="40dp"
+        tools:ignore="RtlHardcoded" />
+
+    <!-- Nút Tính Toán
+    <Button
+        style="@style/OutputStyle"
+        android:textColor="@color/white"
+        android:layout_below="@id/mount_total"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="30dp"
+        android:text="@string/button_calculate"
+    />
+    -->
+
+</RelativeLayout>

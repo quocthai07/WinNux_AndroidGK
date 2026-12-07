@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TableLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingLeft="24dp"
+    android:paddingTop="60dp"
+    android:paddingRight="24dp"
+    android:stretchColumns="1"
+    tools:context=".mortgage.MortgageActivity">
+
+    <!-- Hàng 1: Amount -->
+    <TableRow
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:padding="12dp"
+            android:text="@string/label_amount" />
+
+        <TextView
+            android:id="@+id/amount"
+            android:gravity="end"
+            android:padding="12dp"
+            android:text="@string/amount" />
+    </TableRow>
+
+    <!-- Hàng 2: Years -->
+    <TableRow
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:padding="12dp"
+            android:text="@string/label_years" />
+
+        <TextView
+            android:id="@+id/years"
+            android:gravity="end"
+            android:padding="12dp"
+            android:text="@string/years" />
+    </TableRow>
+
+    <!-- Hàng 3: Interest rate -->
+    <TableRow
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:padding="12dp"
+            android:text="@string/label_rate" />
+
+        <TextView
+            android:id="@+id/rate"
+            android:gravity="end"
+            android:padding="12dp"
+            android:text="@string/rate" />
+    </TableRow>
+
+    <!-- Đường kẻ ngang màu đỏ -->
+    <View
+        android:layout_height="3dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="12dp"
+        android:background="#E74C3C" />
+
+    <!-- Hàng 4: Monthly Payment -->
+    <TableRow
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:padding="12dp"
+            android:text="@string/label_monthly_payment" />
+
+        <TextView
+            android:id="@+id/payment"
+            android:gravity="end"
+            android:padding="12dp"
+            android:text="@string/monthly_payment" />
+    </TableRow>
+
+    <!-- Hàng 5: Total Payment -->
+    <TableRow
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:padding="12dp"
+            android:text="@string/label_total_payment" />
+
+        <TextView
+            android:id="@+id/total"
+            android:gravity="end"
+            android:padding="12dp"
+            android:text="@string/total_payment" />
+    </TableRow>
+
+    <!-- Hàng 6: Nút Modify Data -->
+    <TableRow
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:paddingTop="40dp">
+
+        <Button
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_span="2"
+            android:onClick="modifyData"
+            android:text="@string/modify_data" />
+    </TableRow>
+
+</TableLayout>
