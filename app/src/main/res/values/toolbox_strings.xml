@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="toolbox_brand">WinNux</string>
+    <string name="toolbox_subtitle">Bộ công cụ của bạn</string>
+    <string name="toolbox_eyebrow">ĐƠN GIẢN HƠN MỖI NGÀY</string>
+    <string name="toolbox_welcome">Chọn công cụ\nbạn cần.</string>
+    <string name="toolbox_intro">Tính một hóa đơn, chơi một ván cờ, hay xem khoản vay của bạn.</string>
+    <string name="toolbox_featured">TÍNH TOÁN &amp; CHIA SẺ</string>
+    <string name="toolbox_tip_title">Một hóa đơn.\nChia thật rõ ràng.</string>
+    <string name="toolbox_tip_description">Áp dụng giảm giá, thêm tiền tip và biết ngay mỗi người cần trả bao nhiêu.</string>
+    <string name="toolbox_tip_open">Mở TipCalculator</string>
+    <string name="toolbox_more">Khám phá thêm</string>
+    <string name="toolbox_caro_description">Một ván cờ cùng bạn bè</string>
+    <string name="toolbox_mortgage_description">Xem khoản trả vay hằng tháng</string>
+    <string name="toolbox_menu_hint">Cả 3 công cụ đều có trong menu ⋮ ở góc trên.</string>
+    <string name="toolbox_open_caro">Mở Caro</string>
+    <string name="toolbox_open_mortgage">Mở Mortgage</string>
+</resources>

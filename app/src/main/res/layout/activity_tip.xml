@@ -1,120 +1,430 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- View: hiển thị dữ liệu và lỗi; công thức được đặt trong TipCalculator. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:paddingRight="24dp"
-    tools:context=".tip.TipActivity"
-    tools:ignore="ExtraText,RtlHardcoded,RtlSymmetry">
+    android:focusable="true"
+    android:focusableInTouchMode="true"
+    android:orientation="vertical"
+    tools:context=".tip.TipActivity">
 
-    <!-- 1. Hàng Bill -->
-    <TextView
-        style="@style/CenteredTextStyle"
-        android:id="@+id/label_bill"
-        android:layout_marginLeft="30dp"
-        android:layout_marginTop="60dp"
-        android:minWidth="130dp"
-        android:text="@string/label_bill"
-        tools:ignore="HardcodedText,RtlHardcoded" />
-
-    <EditText
-        style="@style/InputStyle"
-        android:id="@+id/amount_bill"
-        android:layout_width="0dp"
-        android:layout_alignBaseline="@id/label_bill"
-        android:layout_alignParentRight="true"
-        android:layout_toRightOf="@+id/label_bill"
-        android:background="@color/lightGray"
-        android:hint="@string/amount_bill_hint"
-        android:inputType="numberDecimal"
-        tools:ignore="Autofill,HardcodedText,RtlHardcoded" />
-
-    <!-- 2. Hàng Tip (%) -->
-    <TextView
-        style="@style/CenteredTextStyle"
-        android:id="@+id/label_tip_percent"
-        android:layout_below="@id/label_bill"
-        android:layout_alignLeft="@id/label_bill"
-        android:layout_alignRight="@id/label_bill"
-        android:layout_marginTop="20dp"
-        android:text="@string/label_tip_percent"
-        tools:ignore="HardcodedText,RtlHardcoded" />
-
-    <EditText
-        style="@style/InputStyle"
-        android:id="@+id/amount_tip_percent"
-        android:layout_alignBaseline="@id/label_tip_percent"
-        android:layout_alignLeft="@id/amount_bill"
-        android:layout_alignParentRight="true"
-        android:background="@color/lightGray"
-        android:hint="@string/amount_tip_percent_hint"
-        android:inputType="number"
-        tools:ignore="Autofill,HardcodedText,RtlHardcoded" />
-
-    <!-- Đường kẻ phân cách -->
-    <View
-        android:id="@+id/red_line"
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/tip_toolbar"
         android:layout_width="match_parent"
-        android:layout_height="4dp"
-        android:layout_below="@id/label_tip_percent"
-        android:layout_alignLeft="@id/label_tip_percent"
-        android:layout_alignParentRight="true"
-        android:layout_marginTop="24dp"
-        android:layout_marginBottom="24dp"
-        android:background="@color/lightRed"
-        tools:ignore="RtlHardcoded" />
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/toolbox_background"
+        app:navigationIconTint="@color/toolbox_text"
+        app:title="@string/tip_ui_title"
+        app:titleTextAppearance="@style/TipUi.ToolbarTitle"
+        app:titleTextColor="@color/toolbox_text" />
 
-    <!-- 3. Hàng Tip ($) -->
-    <TextView
-        style="@style/CenteredTextStyle"
-        android:id="@+id/label_tip"
-        android:layout_below="@id/red_line"
-        android:layout_alignLeft="@id/label_tip_percent"
-        android:layout_alignRight="@id/label_tip_percent"
-        android:text="@string/label_tip"
-        tools:ignore="HardcodedText,RtlHardcoded" />
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/tip_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:fillViewport="true">
 
-    <TextView
-        style="@style/OutputStyle"
-        android:id="@+id/amount_tip"
-        android:layout_alignBaseline="@id/label_tip"
-        android:layout_alignLeft="@id/amount_bill"
-        android:layout_alignParentRight="true"
-        android:background="@color/lightGreen"
-        android:minHeight="40dp"
-        tools:ignore="HardcodedText,RtlHardcoded" />
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
 
-    <!-- 4. Hàng Total -->
-    <TextView
-        style="@style/CenteredTextStyle"
-        android:id="@+id/label_total"
-        android:layout_below="@id/amount_tip"
-        android:layout_alignLeft="@id/label_tip"
-        android:layout_alignRight="@id/label_tip"
-        android:layout_marginTop="20dp"
-        android:text="@string/label_total"
-        tools:ignore="RtlHardcoded" />
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/toolbox_gutter"
+            android:paddingTop="8dp"
+            android:paddingEnd="@dimen/toolbox_gutter"
+            android:paddingBottom="24dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintWidth_max="640dp">
 
-    <TextView
-        style="@style/OutputStyle"
-        android:id="@+id/mount_total"
-        android:layout_alignBaseline="@id/label_total"
-        android:layout_alignLeft="@id/amount_bill"
-        android:layout_alignParentRight="true"
-        android:background="@color/lightGreen"
-        android:minHeight="40dp"
-        tools:ignore="RtlHardcoded" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:text="@string/tip_ui_intro"
+                android:textColor="@color/toolbox_muted"
+                android:textSize="16sp" />
 
-    <!-- Nút Tính Toán
-    <Button
-        style="@style/OutputStyle"
-        android:textColor="@color/white"
-        android:layout_below="@id/mount_total"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="30dp"
-        android:text="@string/button_calculate"
-    />
-    -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/toolbox_hero"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="0dp">
 
-</RelativeLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="24dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/tip_ui_per_person"
+                        android:textColor="@color/toolbox_hero_muted"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:id="@+id/amount_per_person"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:breakStrategy="simple"
+                        android:fontFamily="sans-serif-medium"
+                        android:fontFeatureSettings="tnum"
+                        android:text="@string/tip_ui_placeholder"
+                        android:textColor="@color/toolbox_on_hero"
+                        android:textSize="36sp"
+                        tools:text="247.500,00" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="@string/tip_ui_currency"
+                        android:textColor="@color/toolbox_hero_muted"
+                        android:textSize="14sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                android:id="@+id/tip_status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:accessibilityLiveRegion="polite"
+                android:minHeight="24dp"
+                android:text="@string/tip_ui_live_result"
+                android:textColor="@color/toolbox_muted"
+                android:textSize="14sp" />
+
+            <TextView
+                style="@style/TipUi.SectionTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="16dp"
+                android:accessibilityHeading="true"
+                tools:targetApi="p"
+                android:text="@string/tip_ui_bill_heading" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/bill_input_layout"
+                style="@style/TipUi.InputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/tip_ui_bill"
+                app:suffixText="@string/tip_ui_currency">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/amount_bill"
+                    style="@style/TipUi.Input"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:imeOptions="actionNext"
+                    android:inputType="numberDecimal|numberSigned"
+                    android:maxLines="1"
+                    android:nextFocusForward="@id/amount_discount_percent" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="16dp"
+                android:text="@string/tip_ui_bill_hint"
+                android:textColor="@color/toolbox_muted"
+                android:textSize="14sp" />
+
+            <LinearLayout
+                android:id="@+id/tip_percent_row"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/discount_input_layout"
+                    style="@style/TipUi.InputLayout"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    android:hint="@string/tip_ui_discount"
+                    app:suffixText="@string/tip_ui_percent">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/amount_discount_percent"
+                        style="@style/TipUi.Input"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:imeOptions="actionNext"
+                        android:inputType="numberDecimal|numberSigned"
+                        android:maxLines="1"
+                        android:nextFocusForward="@id/amount_tip_percent" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tip_input_layout"
+                    style="@style/TipUi.InputLayout"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:hint="@string/tip_ui_tip"
+                    app:suffixText="@string/tip_ui_percent">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/amount_tip_percent"
+                        style="@style/TipUi.Input"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:imeOptions="actionNext"
+                        android:inputType="numberDecimal|numberSigned"
+                        android:maxLines="1"
+                        android:nextFocusForward="@id/amount_people" />
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:baselineAligned="false"
+                android:gravity="top"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/people_minus"
+                    style="@style/TipUi.StepButton"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginEnd="12dp"
+                    android:contentDescription="@string/tip_ui_people_minus"
+                    app:icon="@drawable/tip_ic_minus" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/people_input_layout"
+                    style="@style/TipUi.InputLayout"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:hint="@string/tip_ui_people">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/amount_people"
+                        style="@style/TipUi.Input"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:imeOptions="actionDone"
+                        android:inputType="number|numberSigned"
+                        android:maxLines="1" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/people_plus"
+                    style="@style/TipUi.StepButton"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="12dp"
+                    android:layout_marginTop="8dp"
+                    android:contentDescription="@string/tip_ui_people_plus"
+                    app:icon="@drawable/tip_ic_plus" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="24dp"
+                android:text="@string/tip_ui_people_hint"
+                android:textColor="@color/toolbox_muted"
+                android:textSize="14sp" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/toolbox_surface"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/toolbox_border"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <TextView
+                        style="@style/TipUi.SectionTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:accessibilityHeading="true"
+                        tools:targetApi="p"
+                        android:text="@string/tip_ui_details" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:layout_marginBottom="20dp"
+                        android:text="@string/tip_ui_details_currency"
+                        android:textColor="@color/toolbox_muted"
+                        android:textSize="14sp" />
+
+                    <LinearLayout
+                        android:id="@+id/tip_receipt_discount_row"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:baselineAligned="false"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            style="@style/TipUi.ReceiptLabel"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="12dp"
+                            android:layout_weight="1"
+                            android:labelFor="@id/amount_discount"
+                            android:text="@string/tip_ui_discount_amount" />
+
+                        <TextView
+                            android:id="@+id/amount_discount"
+                            style="@style/TipUi.ReceiptValue"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/tip_ui_placeholder"
+                            tools:text="100.000,00" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/tip_receipt_after_row"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:baselineAligned="false"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            style="@style/TipUi.ReceiptLabel"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="12dp"
+                            android:layout_weight="1"
+                            android:labelFor="@id/amount_after_discount"
+                            android:text="@string/tip_ui_after_discount" />
+
+                        <TextView
+                            android:id="@+id/amount_after_discount"
+                            style="@style/TipUi.ReceiptValue"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/tip_ui_placeholder"
+                            tools:text="900.000,00" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/tip_receipt_tip_row"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:baselineAligned="false"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            style="@style/TipUi.ReceiptLabel"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="12dp"
+                            android:layout_weight="1"
+                            android:labelFor="@id/amount_tip"
+                            android:text="@string/tip_ui_tip_amount" />
+
+                        <TextView
+                            android:id="@+id/amount_tip"
+                            style="@style/TipUi.ReceiptValue"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/tip_ui_placeholder"
+                            tools:text="90.000,00" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="20dp"
+                        android:layout_marginBottom="20dp"
+                        android:background="@color/toolbox_border"
+                        android:importantForAccessibility="no" />
+
+                    <LinearLayout
+                        android:id="@+id/tip_receipt_total_row"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:baselineAligned="false"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            style="@style/TipUi.ReceiptLabel"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="12dp"
+                            android:layout_weight="1"
+                            android:fontFamily="sans-serif-medium"
+                            android:labelFor="@id/mount_total"
+                            android:text="@string/tip_ui_total"
+                            android:textColor="@color/toolbox_text" />
+
+                        <TextView
+                            android:id="@+id/mount_total"
+                            style="@style/TipUi.ReceiptValue"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/tip_ui_placeholder"
+                            tools:text="990.000,00" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/tip_ui_calculation_note"
+                android:textColor="@color/toolbox_muted"
+                android:textSize="14sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/reset_tip"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:minHeight="56dp"
+                android:text="@string/tip_ui_reset"
+                android:textSize="16sp"
+                app:cornerRadius="14dp"
+                app:icon="@drawable/tip_ic_reset" />
+        </LinearLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

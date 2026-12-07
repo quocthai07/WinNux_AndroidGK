@@ -1,20 +1,143 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    tools:context=".MainActivity">
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/main_hint"
-        android:textSize="20sp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+    android:id="@+id/main" android:layout_width="match_parent"
+    android:layout_height="match_parent" android:orientation="vertical">
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/main_toolbar" android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:contentInsetStart="@dimen/toolbox_gutter"
+        app:subtitle="@string/toolbox_subtitle" app:title="@string/toolbox_brand" />
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:clipToPadding="false" android:fillViewport="true">
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:paddingStart="@dimen/toolbox_gutter" android:paddingEnd="@dimen/toolbox_gutter">
+            <LinearLayout
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:orientation="vertical" android:paddingTop="24dp" android:paddingBottom="32dp"
+                app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" app:layout_constraintWidth_max="640dp">
+                <TextView
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium" android:letterSpacing="0.10"
+                    android:text="@string/toolbox_eyebrow" android:textColor="@color/toolbox_accent"
+                    android:textSize="12sp" />
+                <TextView
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp" android:accessibilityHeading="true" tools:targetApi="p"
+                    android:fontFamily="sans-serif-medium" android:lineSpacingExtra="2dp"
+                    android:text="@string/toolbox_welcome" android:textColor="@color/toolbox_text"
+                    android:textSize="36sp" />
+                <TextView
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp" android:lineSpacingExtra="4dp"
+                    android:text="@string/toolbox_intro" android:textAppearance="@style/TextAppearance.Toolbox.Body" />
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="28dp" app:cardBackgroundColor="@color/toolbox_hero"
+                    app:cardCornerRadius="24dp" app:cardElevation="0dp" app:strokeWidth="0dp">
+                    <LinearLayout
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="vertical" android:padding="@dimen/toolbox_card_padding">
+                        <ImageView
+                            android:layout_width="32dp" android:layout_height="32dp"
+                            android:contentDescription="@null" android:importantForAccessibility="no"
+                            app:srcCompat="@drawable/ic_receipt" />
+                        <TextView
+                            android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:layout_marginTop="20dp" android:letterSpacing="0.08"
+                            android:text="@string/toolbox_featured" android:textColor="@color/toolbox_hero_muted"
+                            android:textSize="12sp" />
+                        <TextView
+                            android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp" android:fontFamily="sans-serif-medium"
+                            android:text="@string/toolbox_tip_title" android:textColor="@color/toolbox_on_hero"
+                            android:textSize="26sp" />
+                        <TextView
+                            android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp" android:lineSpacingExtra="4dp"
+                            android:text="@string/toolbox_tip_description" android:textColor="@color/toolbox_hero_muted"
+                            android:textSize="16sp" />
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/open_tip" android:layout_width="match_parent"
+                            android:layout_height="wrap_content" android:layout_marginTop="24dp"
+                            android:text="@string/toolbox_tip_open" android:textColor="@color/toolbox_hero"
+                            app:backgroundTint="@color/toolbox_on_hero" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+                <TextView
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="28dp" android:layout_marginBottom="12dp"
+                    android:accessibilityHeading="true" tools:targetApi="p" android:fontFamily="sans-serif-medium"
+                    android:text="@string/toolbox_more" android:textColor="@color/toolbox_text"
+                    android:textSize="20sp" />
+                <!-- Các thẻ là lối tắt bổ sung; Options Menu vẫn có đủ ba mục. -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/open_caro" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:clickable="true"
+                    android:contentDescription="@string/toolbox_open_caro" android:focusable="true"
+                    app:cardBackgroundColor="@color/toolbox_surface" app:cardCornerRadius="18dp"
+                    app:cardElevation="0dp" app:strokeColor="@color/toolbox_border" app:strokeWidth="1dp">
+                    <LinearLayout
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:minHeight="92dp" android:gravity="center_vertical"
+                        android:orientation="horizontal" android:padding="20dp">
+                        <ImageView
+                            android:layout_width="28dp" android:layout_height="28dp"
+                            android:contentDescription="@null" android:importantForAccessibility="no"
+                            app:srcCompat="@drawable/ic_caro" />
+                        <LinearLayout
+                            android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp" android:layout_weight="1" android:orientation="vertical">
+                            <TextView
+                                android:layout_width="match_parent" android:layout_height="wrap_content"
+                                android:fontFamily="sans-serif-medium" android:text="@string/menu_caro"
+                                android:textColor="@color/toolbox_text" android:textSize="18sp" />
+                            <TextView
+                                android:layout_width="match_parent" android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp" android:text="@string/toolbox_caro_description"
+                                android:textColor="@color/toolbox_muted" android:textSize="14sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/open_mortgage" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="12dp"
+                    android:clickable="true" android:contentDescription="@string/toolbox_open_mortgage"
+                    android:focusable="true" app:cardBackgroundColor="@color/toolbox_surface"
+                    app:cardCornerRadius="18dp" app:cardElevation="0dp"
+                    app:strokeColor="@color/toolbox_border" app:strokeWidth="1dp">
+                    <LinearLayout
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:minHeight="92dp" android:gravity="center_vertical"
+                        android:orientation="horizontal" android:padding="20dp">
+                        <ImageView
+                            android:layout_width="28dp" android:layout_height="28dp"
+                            android:contentDescription="@null" android:importantForAccessibility="no"
+                            app:srcCompat="@drawable/ic_home_loan" />
+                        <LinearLayout
+                            android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp" android:layout_weight="1" android:orientation="vertical">
+                            <TextView
+                                android:layout_width="match_parent" android:layout_height="wrap_content"
+                                android:fontFamily="sans-serif-medium" android:text="@string/menu_mortgage"
+                                android:textColor="@color/toolbox_text" android:textSize="18sp" />
+                            <TextView
+                                android:layout_width="match_parent" android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp" android:text="@string/toolbox_mortgage_description"
+                                android:textColor="@color/toolbox_muted" android:textSize="14sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+                <TextView
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp" android:gravity="center"
+                    android:lineSpacingExtra="4dp" android:text="@string/toolbox_menu_hint"
+                    android:textColor="@color/toolbox_muted" android:textSize="14sp" />
+            </LinearLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

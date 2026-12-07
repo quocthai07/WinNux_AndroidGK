@@ -4,13 +4,13 @@
     <item
         android:id="@+id/action_tip"
         android:title="@string/menu_tip"
-        app:showAsAction="ifRoom" />
+        app:showAsAction="never" />
     <item
         android:id="@+id/action_caro"
         android:title="@string/menu_caro"
-        app:showAsAction="ifRoom" />
+        app:showAsAction="never" />
     <item
         android:id="@+id/action_mortgage"
         android:title="@string/menu_mortgage"
-        app:showAsAction="ifRoom" />
+        app:showAsAction="never" />
 </menu>

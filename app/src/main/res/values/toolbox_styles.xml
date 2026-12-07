@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Theme chỉ áp dụng cho Menu và TipCalculator. -->
+    <style name="Theme.KiemTra.Toolbox" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/toolbox_primary</item>
+        <item name="colorOnPrimary">@color/toolbox_on_primary</item>
+        <item name="colorSecondary">@color/toolbox_accent</item>
+        <item name="colorSurface">@color/toolbox_surface</item>
+        <item name="colorOnSurface">@color/toolbox_text</item>
+        <item name="colorOnSurfaceVariant">@color/toolbox_muted</item>
+        <item name="colorOutline">@color/toolbox_field_outline</item>
+        <item name="colorError">@color/toolbox_error</item>
+        <item name="android:colorBackground">@color/toolbox_background</item>
+        <item name="android:windowBackground">@color/toolbox_background</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="fontFamily">sans</item>
+        <item name="textInputStyle">@style/Widget.Toolbox.TextInput</item>
+        <item name="materialButtonStyle">@style/Widget.Toolbox.Button</item>
+        <item name="toolbarStyle">@style/Widget.Toolbox.Toolbar</item>
+        <item name="colorControlNormal">@color/toolbox_text</item>
+    </style>
+
+    <style name="Widget.Toolbox.TextInput" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxBackgroundColor">@color/toolbox_surface</item>
+        <item name="boxCornerRadiusTopStart">14dp</item>
+        <item name="boxCornerRadiusTopEnd">14dp</item>
+        <item name="boxCornerRadiusBottomStart">14dp</item>
+        <item name="boxCornerRadiusBottomEnd">14dp</item>
+        <item name="boxStrokeColor">@color/toolbox_input_stroke</item>
+        <item name="hintTextColor">@color/toolbox_muted</item>
+        <item name="errorTextColor">@color/toolbox_error</item>
+        <item name="helperTextTextColor">@color/toolbox_muted</item>
+    </style>
+
+    <style name="Widget.Toolbox.Button" parent="Widget.Material3.Button">
+        <item name="cornerRadius">16dp</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
+    <style name="Widget.Toolbox.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="titleTextColor">@color/toolbox_text</item>
+        <item name="subtitleTextColor">@color/toolbox_muted</item>
+        <item name="android:background">@color/toolbox_background</item>
+    </style>
+
+    <style name="TextAppearance.Toolbox.Body" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:textColor">@color/toolbox_muted</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+</resources>

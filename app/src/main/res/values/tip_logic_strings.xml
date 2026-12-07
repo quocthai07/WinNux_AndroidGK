@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tip_screen_title">TipCalculator</string>
+    <string name="tip_back">Về màn hình chính</string>
+    <string name="tip_error_required">Vui lòng nhập giá trị</string>
+    <string name="tip_error_bill">Nhập số hữu hạn, lớn hơn hoặc bằng 0</string>
+    <string name="tip_error_percent">Nhập số từ 0 đến 100</string>
+    <string name="tip_error_people">Nhập số nguyên từ 1 đến 20</string>
+    <string name="tip_status_invalid">Hãy kiểm tra các ô được báo lỗi để xem kết quả.</string>
+    <string name="tip_status_ready">Tự cập nhật khi bạn thay đổi dữ liệu.</string>
+    <string name="tip_status_overflow">Số tiền quá lớn để tính. Hãy nhập giá trị nhỏ hơn.</string>
+    <string name="tip_result_unavailable">—</string>
+</resources>

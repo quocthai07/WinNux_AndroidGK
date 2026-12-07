@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tip_ui_title">TipCalculator</string>
+    <string name="tip_ui_intro">Một hóa đơn, chia thật rõ ràng.</string>
+    <string name="tip_ui_per_person">Mỗi người thanh toán</string>
+    <string name="tip_ui_currency">VND</string>
+    <string name="tip_ui_placeholder">—</string>
+    <string name="tip_ui_live_result">Kết quả cập nhật ngay khi bạn nhập.</string>
+    <string name="tip_ui_bill_heading">Thông tin hóa đơn</string>
+    <string name="tip_ui_bill">Tiền hóa đơn</string>
+    <string name="tip_ui_bill_hint">Nhập 1000000, không dùng dấu phân cách hàng nghìn.</string>
+    <string name="tip_ui_discount">Giảm giá</string>
+    <string name="tip_ui_tip">Tiền tip</string>
+    <string name="tip_ui_percent">%</string>
+    <string name="tip_ui_people">Số người</string>
+    <string name="tip_ui_people_hint">Chia đều cho 1–20 người.</string>
+    <string name="tip_ui_people_minus">Giảm số người</string>
+    <string name="tip_ui_people_plus">Tăng số người</string>
+    <string name="tip_ui_details">Chi tiết thanh toán</string>
+    <string name="tip_ui_details_currency">Đơn vị: VND</string>
+    <string name="tip_ui_discount_amount">Tiền giảm giá</string>
+    <string name="tip_ui_after_discount">Sau giảm giá</string>
+    <string name="tip_ui_tip_amount">Tiền tip</string>
+    <string name="tip_ui_total">Tổng thanh toán</string>
+    <string name="tip_ui_calculation_note">Giảm giá trước, tính tip sau. Tổng tiền được chia đều cho mọi người.</string>
+    <string name="tip_ui_reset">Đặt lại</string>
+</resources>
