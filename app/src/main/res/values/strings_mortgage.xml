@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chuỗi riêng của phân hệ Mortgage, tách khỏi strings.xml để không xung đột khi làm nhóm -->
+<resources>
+    <string name="mortgage_title">Mortgage</string>
+    <string name="mortgage_input_title">Nhập khoản vay</string>
+
+    <string name="mortgage_label_amount">Số tiền vay</string>
+    <string name="mortgage_label_rate">Lãi suất năm</string>
+    <string name="mortgage_label_years">Kỳ hạn</string>
+    <string name="mortgage_label_payment">Trả hằng tháng</string>
+    <string name="mortgage_label_total">Tổng phải trả</string>
+    <string name="mortgage_label_interest">Tổng tiền lãi</string>
+    <string name="mortgage_rate_value">%1$s%%</string>
+    <string name="mortgage_years_value">%1$d năm</string>
+    <string name="mortgage_modify">Chỉnh sửa khoản vay</string>
+
+    <string name="mortgage_input_amount">Số tiền vay ($)</string>
+    <string name="mortgage_input_rate">Lãi suất (%/năm), ví dụ 6 là 6%</string>
+    <string name="mortgage_input_years">Kỳ hạn (năm)</string>
+    <string name="mortgage_years_10">10</string>
+    <string name="mortgage_years_15">15</string>
+    <string name="mortgage_years_30">30</string>
+    <string name="mortgage_years_other">Khác</string>
+    <string name="mortgage_custom_years_hint">Số năm, từ 1 đến 50</string>
+    <string name="mortgage_save">Lưu/Tính</string>
+
+    <string name="mortgage_error_amount">Số tiền vay phải là số lớn hơn 0</string>
+    <string name="mortgage_error_rate">Lãi suất phải là số từ 0 đến 100</string>
+    <string name="mortgage_error_years">Kỳ hạn phải là số nguyên từ %1$d đến %2$d</string>
+</resources>

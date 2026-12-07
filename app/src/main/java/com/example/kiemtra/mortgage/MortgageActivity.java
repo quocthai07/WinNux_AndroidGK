@@ -2,49 +2,55 @@ package com.example.kiemtra.mortgage;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.kiemtra.R;
 
-
+import java.math.BigDecimal;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
 import java.util.Locale;
 
+/** Controller của màn hình kết quả: lấy khoản vay đã lưu, gọi Model tính và hiển thị. */
 public class MortgageActivity extends AppCompatActivity {
+    private final DecimalFormat money =
+            new DecimalFormat("$#,##0.00", DecimalFormatSymbols.getInstance(Locale.US));
 
-    public static Mortgage mortgage;
+    private MortgageStorage storage;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        mortgage = new Mortgage(this);
         setContentView(R.layout.activity_mortgage);
+        setTitle(R.string.mortgage_title);
+
+        storage = new MortgageStorage(this);
+        findViewById(R.id.button_modify).setOnClickListener(
+                v -> startActivity(new Intent(this, MortgageInputActivity.class)));
     }
-    protected void onStart(){
+
+    /** Chạy khi mở màn hình và khi quay lại từ màn hình nhập, nên luôn hiển thị dữ liệu mới nhất. */
+    @Override
+    protected void onStart() {
         super.onStart();
-        updateView();
-    }
-    public void modifyData(View data){
-        Intent intent = new Intent(this, MortgageInputActivity.class);
-        this.startActivity(intent);
-        overridePendingTransition(R.anim.slide_from_left, 0);
-    }
-    public void updateView(){
-        TextView amountTV = findViewById(R.id.amount);
-        amountTV.setText(mortgage.getFormattedAmount());
-
-        TextView yearsTV = findViewById(R.id.years);
-        yearsTV.setText(String.valueOf(mortgage.getYears()));
-
-        TextView rateTV = findViewById(R.id.rate);
-        rateTV.setText(String.format(Locale.US, "%.2f%%", 100 * mortgage.getRate()));
-
-        TextView monthlyTV = findViewById(R.id.payment);
-        monthlyTV.setText(mortgage.formattedMonthlyPayment());
-
-        TextView totalTV = findViewById(R.id.total);
-        totalTV.setText(mortgage.fomattedTotalPayment());
+        updateView(storage.load());
     }
 
+    private void updateView(Mortgage mortgage) {
+        String rate = BigDecimal.valueOf(mortgage.getRate()).stripTrailingZeros().toPlainString();
+
+        setText(R.id.amount, money.format(mortgage.getAmount()));
+        setText(R.id.rate, getString(R.string.mortgage_rate_value, rate));
+        setText(R.id.years, getString(R.string.mortgage_years_value, mortgage.getYears()));
+        setText(R.id.payment, money.format(mortgage.monthlyPayment()));
+        setText(R.id.total, money.format(mortgage.totalPayment()));
+        setText(R.id.interest, money.format(mortgage.totalInterest()));
+    }
+
+    private void setText(int viewId, String text) {
+        TextView textView = findViewById(viewId);
+        textView.setText(text);
+    }
 }

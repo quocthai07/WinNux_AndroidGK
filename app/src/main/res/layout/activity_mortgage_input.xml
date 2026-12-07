@@ -1,108 +1,114 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:paddingLeft="24dp"
-    android:paddingTop="60dp"
-    android:paddingRight="24dp"
     tools:context=".mortgage.MortgageInputActivity">
 
-    <!-- 1. Hàng chọn số năm (Years) -->
-    <TextView
-        android:id="@+id/label_years"
-        android:layout_width="wrap_content"
+    <!-- Ô nhập nhận cả dấu âm và dấu chấm để Controller báo lỗi rõ ràng (ví dụ -1 hoặc 7.5 năm),
+         thay vì bàn phím âm thầm bỏ ký tự làm 2.5 thành 25. -->
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="10dp"
-        android:text="@string/label_years" />
+        android:orientation="vertical"
+        android:padding="24dp">
 
-    <RadioGroup
-        android:id="@+id/rg_years"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignTop="@id/label_years"
-        android:layout_toEndOf="@id/label_rate"
-        android:layout_toRightOf="@id/label_rate"
-        android:orientation="horizontal">
-
-        <RadioButton
-            android:id="@+id/ten"
-            android:layout_width="wrap_content"
+        <TextView
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginRight="12dp"
-            android:text="@string/ten" />
+            android:layout_marginTop="16dp"
+            android:labelFor="@+id/data_amount"
+            android:text="@string/mortgage_input_amount"
+            android:textSize="18sp" />
 
-        <RadioButton
-            android:id="@+id/fifteen"
-            android:layout_width="wrap_content"
+        <EditText
+            android:id="@+id/data_amount"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginRight="12dp"
-            android:text="@string/fifteen" />
+            android:importantForAutofill="no"
+            android:inputType="numberDecimal|numberSigned"
+            android:textSize="20sp" />
 
-        <RadioButton
-            android:id="@+id/thirty"
-            android:layout_width="wrap_content"
+        <TextView
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:checked="true"
-            android:text="@string/thirty" />
-    </RadioGroup>
+            android:layout_marginTop="16dp"
+            android:labelFor="@+id/data_rate"
+            android:text="@string/mortgage_input_rate"
+            android:textSize="18sp" />
 
-    <!-- 2. Hàng nhập số tiền (Amount) -->
-    <TextView
-        android:id="@+id/label_amount"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/label_years"
-        android:layout_marginTop="24dp"
-        android:padding="10dp"
-        android:text="@string/label_amount" />
+        <EditText
+            android:id="@+id/data_rate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:importantForAutofill="no"
+            android:inputType="numberDecimal|numberSigned"
+            android:textSize="20sp" />
 
-    <EditText
-        android:id="@+id/data_amount"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignBaseline="@id/label_amount"
-        android:layout_alignParentEnd="true"
-        android:layout_alignParentRight="true"
-        android:layout_toEndOf="@id/label_rate"
-        android:layout_toRightOf="@id/label_rate"
-        android:inputType="numberDecimal"
-        android:text="@string/amountDecimal"
-        tools:ignore="Autofill,LabelFor,RtlHardcoded" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/mortgage_input_years"
+            android:textSize="18sp" />
 
-    <!-- 3. Hàng nhập lãi suất (Interest rate) -->
-    <TextView
-        android:id="@+id/label_rate"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/label_amount"
-        android:layout_marginTop="24dp"
-        android:padding="10dp"
-        android:text="@string/label_rate" />
+        <RadioGroup
+            android:id="@+id/rg_years"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
 
-    <EditText
-        android:id="@+id/data_rate"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignBaseline="@id/label_rate"
-        android:layout_alignLeft="@id/data_amount"
-        android:layout_alignStart="@id/data_amount"
-        android:layout_alignParentEnd="true"
-        android:layout_alignParentRight="true"
-        android:inputType="numberDecimal"
-        android:text="@string/rateDecimal"
-        tools:ignore="Autofill,LabelFor,RtlHardcoded" />
+            <RadioButton
+                android:id="@+id/ten"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/mortgage_years_10"
+                android:textSize="18sp" />
 
-    <!-- 4. Nút DONE để quay lại màn hình chính -->
-    <Button
-        android:id="@+id/button_done"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/label_rate"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="45dp"
-        android:onClick="done"
-        android:text="@string/done" />
+            <RadioButton
+                android:id="@+id/fifteen"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/mortgage_years_15"
+                android:textSize="18sp" />
 
-</RelativeLayout>
+            <RadioButton
+                android:id="@+id/thirty"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/mortgage_years_30"
+                android:textSize="18sp" />
+
+            <RadioButton
+                android:id="@+id/other"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/mortgage_years_other"
+                android:textSize="18sp" />
+        </RadioGroup>
+
+        <!-- Chỉ hiện khi chọn "Khác" -->
+        <EditText
+            android:id="@+id/data_custom_years"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/mortgage_custom_years_hint"
+            android:importantForAutofill="no"
+            android:inputType="numberDecimal|numberSigned"
+            android:textSize="20sp" />
+
+        <Button
+            android:id="@+id/button_save"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:text="@string/mortgage_save"
+            android:textSize="18sp" />
+    </LinearLayout>
+</ScrollView>
